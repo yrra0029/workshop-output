@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.test_student_management.controller.StudentController">
+    <padding>
+        <Insets bottom="18" left="18" right="18" top="18" />
+    </padding>
+    <children>
+        <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Student Management System" />
+      <HBox spacing="10.0">
+         <children>
+            <Label text="Search">
+               <HBox.margin>
+                  <Insets top="3.0" />
+               </HBox.margin>
+            </Label>
+            <TextField fx:id="searchField" prefHeight="25.0" prefWidth="511.0" promptText="Search Student Name" />
+         </children>
+         <VBox.margin>
+            <Insets right="20.0" />
+         </VBox.margin>
+      </HBox>
+
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="16" />
+                <ColumnConstraints percentWidth="34" />
+                <ColumnConstraints percentWidth="16" />
+                <ColumnConstraints percentWidth="34" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+
+            <Label text="ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="idField" editable="false" promptText="Auto-generated" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Student No." GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <TextField fx:id="studentNumberField" promptText="2026-0001" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+            <Label text="First Name" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="firstNameField" promptText="Juan" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Last Name" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <TextField fx:id="lastNameField" promptText="Dela Cruz" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+            <Label text="Course" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="courseField" promptText="BSIT" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Year Level" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <TextField fx:id="yearLevelField" promptText="1" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+            <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="emailField" promptText="student@example.com" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Phone" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <TextField fx:id="phoneField" promptText="09xxxxxxxxx" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+        </GridPane>
+
+        <HBox spacing="10">
+            <children>
+                <Button onAction="#handleAdd" text="Add" />
+                <Button onAction="#handleUpdate" text="Update" />
+                <Button onAction="#handleDelete" text="Delete" />
+                <Button onAction="#handleClear" text="Clear" />
+                <Button onAction="#handleViewLogs" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold;" text="📋 View Logs" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" prefWidth="70" text="ID" />
+                <TableColumn fx:id="studentNumberColumn" prefWidth="130" text="Student No." />
+                <TableColumn fx:id="firstNameColumn" prefWidth="140" text="First Name" />
+                <TableColumn fx:id="lastNameColumn" prefWidth="140" text="Last Name" />
+                <TableColumn fx:id="courseColumn" prefWidth="120" text="Course" />
+                <TableColumn fx:id="yearLevelColumn" prefWidth="70" text="Year" />
+                <TableColumn fx:id="emailColumn" prefWidth="220" text="Email" />
+                <TableColumn fx:id="phoneColumn" prefWidth="140" text="Phone" />
+            </columns>
+        </TableView>
+
+        <Pagination fx:id="studentPagination" maxPageIndicatorCount="5" pageCount="1" />
+    </children>
+</VBox>
